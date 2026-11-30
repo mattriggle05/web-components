@@ -1,11 +1,12 @@
 import React, { useId, useRef, useState } from "react";
 import {
   Box,
+  Divider,
   FormControl,
   IconButton,
   MenuItem,
   Select,
-  Theme,
+  Stack,
   Typography,
 } from "@mui/material";
 import { Add, Close } from "@mui/icons-material";
@@ -23,18 +24,6 @@ interface FilterRow {
   key: number;
   columnId?: string;
 }
-
-const rowSx = {
-  display: "flex",
-  alignItems: "center",
-  gap: 1.5,
-  // A small field is 5 spacing units; the rest is room for its raised label
-  height: (theme: Theme) => theme.spacing(7.5),
-  px: 1.5,
-  borderBottom: 1,
-  borderColor: "divider",
-  "&:last-child": { borderBottom: 0 },
-};
 
 const SearchFilters = <R extends TableData>({
   columnFilters,
@@ -79,11 +68,17 @@ const SearchFilters = <R extends TableData>({
   };
 
   return (
-    <Box sx={{ minWidth: 560, typography: "body1" }}>
+    <Stack divider={<Divider />} sx={{ minWidth: 560, typography: "body1" }}>
       {rows.map((row) => {
         const column = columnFilters.find((c) => c.id === row.columnId);
         return (
-          <Box key={row.key} sx={rowSx}>
+          <Stack
+            key={row.key}
+            direction="row"
+            alignItems="center"
+            spacing={1.5}
+            sx={{ height: 60, px: 1.5 }}
+          >
             <FormControl size="small" sx={{ width: 200, flexShrink: 0 }}>
               <Select
                 value={row.columnId ?? ""}
@@ -131,20 +126,24 @@ const SearchFilters = <R extends TableData>({
             >
               <Close fontSize="small" />
             </IconButton>
-          </Box>
+          </Stack>
         );
       })}
       {rows.length < columnFilters.length && (
-        <Box sx={rowSx}>
+        <Stack
+          direction="row"
+          alignItems="center"
+          sx={{ height: 60, px: 1.5 }}
+        >
           <IconButton
             aria-label="Add filter"
             onClick={() => setRows((current) => [...current, newRow()])}
           >
             <Add />
           </IconButton>
-        </Box>
+        </Stack>
       )}
-    </Box>
+    </Stack>
   );
 };
 
