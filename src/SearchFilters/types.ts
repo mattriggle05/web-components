@@ -1,18 +1,7 @@
 import React from "react";
 
 // `not` is left out for now
-export const FILTER_OPERATORS = [
-  "eq",
-  "ne",
-  "lt",
-  "le",
-  "gt",
-  "ge",
-  "like",
-  "ilike",
-  "in",
-  "is",
-] as const;
+export const FILTER_OPERATORS = ["eq", "ne", "lt", "le", "gt", "ge", "like", "ilike", "in", "is"] as const;
 
 export type FilterOperator = (typeof FILTER_OPERATORS)[number];
 
