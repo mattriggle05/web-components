@@ -13,7 +13,6 @@ const addDays = (date: string, days: number) => {
 /** Both ends are inclusive, so To is stored as `lt` the day after it. */
 export const DateRangeFilter = ({
   id,
-  label,
   filters,
   onChange,
 }: FilterComponentProps) => {
@@ -35,7 +34,7 @@ export const DateRangeFilter = ({
       <TextField
         type="date"
         size="small"
-        label={`${label} from`}
+        label="From"
         value={from}
         onChange={(e) => report(e.target.value, to)}
         slotProps={{
@@ -47,7 +46,7 @@ export const DateRangeFilter = ({
       <TextField
         type="date"
         size="small"
-        label="to"
+        label="To"
         value={to}
         onChange={(e) => report(from, e.target.value)}
         slotProps={{
