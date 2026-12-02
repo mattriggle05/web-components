@@ -1,4 +1,5 @@
 import React from "react";
+import { FilterComponent } from "../SearchFilters/types";
 
 export interface SortState<K extends string = string> {
   columnId: K;
@@ -13,6 +14,7 @@ export interface BaseColumn<R extends TableData> {
 export interface DisplayColumn<R extends TableData> extends BaseColumn<R> {
   value?: (r: R) => R[keyof R];
   CellComponent?: React.FC<CellComponentProps<R, keyof R>>;
+  FilterComponent?: FilterComponent;
 }
 
 export interface ColumnConfig<R extends TableData> extends DisplayColumn<R> {

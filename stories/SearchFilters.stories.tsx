@@ -4,7 +4,6 @@ import type { Meta, StoryObj } from "@storybook/nextjs";
 
 import SearchFilters, {
   Filter,
-  FilterColumn,
   booleanFilter,
   dateRangeFilter,
   optionsFilter,
@@ -12,6 +11,7 @@ import SearchFilters, {
   textFilter,
   numberFilter,
 } from "../src/SearchFilters";
+import { DisplayColumn } from "../src/Table/types";
 
 type Application = {
   status: string;
@@ -24,7 +24,7 @@ type Application = {
   gid: number;
 };
 
-const columnFilters: FilterColumn<Application>[] = [
+const columns: DisplayColumn<Application>[] = [
   {
     id: "status",
     name: "Status",
@@ -76,7 +76,7 @@ const ControlledSearchFilters = ({
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <SearchFilters
-        columnFilters={columnFilters}
+        columns={columns}
         value={value}
         onChange={setValue}
       />

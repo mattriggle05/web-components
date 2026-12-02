@@ -10,11 +10,12 @@ import {
   Typography,
 } from "@mui/material";
 import { Add, Close } from "@mui/icons-material";
-import { TableData } from "../Table/types";
-import { BaseFilter, Filter, FilterColumn } from "./types";
+import { ActionConfig, DisplayColumn, TableData } from "../Table/types";
+import { BaseFilter, Filter } from "./types";
 
 export interface SearchFiltersProps<R extends TableData> {
-  columnFilters: FilterColumn<R>[];
+  /** Columns without a FilterComponent are skipped, as Table falls back for a missing CellComponent. */
+  columns: readonly (DisplayColumn<R> | ActionConfig<R>)[];
   /** Filters for columns without a row are kept as they are. */
   value: readonly Filter[];
   onChange: (next: Filter[]) => void;
@@ -26,10 +27,13 @@ interface FilterRow {
 }
 
 const SearchFilters = <R extends TableData>({
-  columnFilters,
+  columns,
   value,
   onChange,
 }: SearchFiltersProps<R>) => {
+  const filterColumns = columns.filter(
+    (c) => "FilterComponent" in c && c.FilterComponent,
+  );
   const baseId = useId();
   const nextKey = useRef(0);
   const newRow = (columnId?: string): FilterRow => ({
@@ -40,7 +44,7 @@ const SearchFilters = <R extends TableData>({
   // Rows hold order and unchosen rows; the filters themselves stay in `value`
   const [rows, setRows] = useState<FilterRow[]>(() =>
     [...new Set(value.map((f) => f.id))]
-      .filter((id) => columnFilters.some((c) => c.id === id))
+      .filter((id) => filterColumns.some((c) => c.id === id))
       .map((id) => newRow(id)),
   );
 
@@ -70,7 +74,11 @@ const SearchFilters = <R extends TableData>({
   return (
     <Stack divider={<Divider />} sx={{ minWidth: 560, typography: "body1" }}>
       {rows.map((row) => {
-        const column = columnFilters.find((c) => c.id === row.columnId);
+        const column = filterColumns.find((c) => c.id === row.columnId);
+        const RowFilter =
+          column && "FilterComponent" in column
+            ? column.FilterComponent
+            : undefined;
         return (
           <Stack
             key={row.key}
@@ -86,7 +94,7 @@ const SearchFilters = <R extends TableData>({
                 inputProps={{ "aria-label": "Filter column" }}
                 renderValue={(selected) =>
                   selected ? (
-                    columnFilters.find((c) => c.id === selected)?.name
+                    filterColumns.find((c) => c.id === selected)?.name
                   ) : (
                     <Typography component="span" color="text.secondary">
                       Select a column
@@ -95,7 +103,7 @@ const SearchFilters = <R extends TableData>({
                 }
                 onChange={(e) => chooseColumn(row, e.target.value)}
               >
-                {columnFilters.map((c) => (
+                {filterColumns.map((c) => (
                   <MenuItem
                     key={c.id}
                     value={c.id}
@@ -110,8 +118,8 @@ const SearchFilters = <R extends TableData>({
               </Select>
             </FormControl>
             <Box sx={{ flex: 1, minWidth: 0 }}>
-              {column && (
-                <column.FilterComponent
+              {column && RowFilter && (
+                <RowFilter
                   id={`${baseId}-${row.key}`}
                   label={column.name}
                   filters={value.filter((f) => f.id === column.id)}
@@ -129,7 +137,7 @@ const SearchFilters = <R extends TableData>({
           </Stack>
         );
       })}
-      {rows.length < columnFilters.length && (
+      {rows.length < filterColumns.length && (
         <Stack
           direction="row"
           alignItems="center"

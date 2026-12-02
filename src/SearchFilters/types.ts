@@ -1,5 +1,4 @@
 import React from "react";
-import { BaseColumn, TableData } from "../Table/types";
 
 // `not` is left out for now
 export const FILTER_OPERATORS = [
@@ -38,10 +37,6 @@ export interface FilterComponentProps extends BaseFilterComponentProps {
 }
 
 export type FilterComponent = React.FC<FilterComponentProps>;
-
-export interface FilterColumn<R extends TableData> extends BaseColumn<R> {
-  FilterComponent: FilterComponent;
-}
 
 export interface FilterOption {
   value: string;

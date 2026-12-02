@@ -62,7 +62,6 @@ export {
   type BooleanFilterComponentProps,
   type RangeFilterComponentProps,
   type FilterComponent,
-  type FilterColumn,
   type FilterOption,
 } from "./SearchFilters";
 export {
