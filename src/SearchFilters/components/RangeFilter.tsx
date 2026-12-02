@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Slider, Typography } from "@mui/material";
+import { Slider, Stack, Typography } from "@mui/material";
 import { BaseFilter, FilterComponent, FilterComponentProps } from "../types";
 
 export interface RangeFilterComponentProps extends FilterComponentProps {
@@ -33,7 +33,13 @@ export const RangeFilter = ({
   };
 
   return (
-    <Box id={id} sx={{ display: "flex", alignItems: "center", gap: 2, px: 1 }}>
+    <Stack
+      id={id}
+      direction="row"
+      alignItems="center"
+      spacing={2}
+      sx={{ px: 1 }}
+    >
       <Slider
         getAriaLabel={(index) =>
           `${label} ${index === 0 ? "minimum" : "maximum"}`
@@ -52,7 +58,7 @@ export const RangeFilter = ({
       >
         {lo} – {hi}
       </Typography>
-    </Box>
+    </Stack>
   );
 };
 

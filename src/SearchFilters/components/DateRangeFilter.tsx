@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, TextField } from "@mui/material";
+import { Stack, TextField } from "@mui/material";
 import { BaseFilter, FilterComponent, FilterComponentProps } from "../types";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -31,7 +31,7 @@ export const DateRangeFilter = ({
   };
 
   return (
-    <Box id={id} sx={{ display: "flex", gap: 1 }}>
+    <Stack id={id} direction="row" spacing={1}>
       <TextField
         type="date"
         size="small"
@@ -56,7 +56,7 @@ export const DateRangeFilter = ({
         }}
         fullWidth
       />
-    </Box>
+    </Stack>
   );
 };
 
